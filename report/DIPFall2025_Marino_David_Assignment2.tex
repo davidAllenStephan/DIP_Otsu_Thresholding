@@ -1,0 +1,161 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage[margin=1in]{geometry}
+\title{CS 4650/7650 ECE 4655/7655 Digital Image Processing 2025 Homework 1B: Intensity Transformations}
+\author{David Allen Stephan Marino}
+\begin{document}
+\maketitle
+\newpage
+\section{Abstract}
+The student (David Marino) explores Otsu Thresholding using the recursive approach.
+Otsu thresholding is a statistical way to approximate the ideal threshold value in which the variance is maximized.
+This creates binary images that ideally perfectly seperate luminance values evenly.
+\newpage
+\section{Introduction}
+Using Otsu Thresholding, the student (David Marino) transforms test images representing common applications.
+The first test image is a basic gradient with a single elliptical element present.
+The second test image is a top-down view of a hand x-ray.
+Thresholding is a common application in medical imaging as it enables researchers to isolate important elements, such as separating tissue from bones.
+The third test image is a top-down view of a river surrounded by lush green trees.
+Geographic images are a common candidate for thresholding.
+Farmers can highlight areas of their fields exhibiting damage or disease, and in the case of the test image, surveyors may check plant density to determine ecosystem health.
+\newpage
+\section{Experiments and Results}
+\subsection{Display: Test Image 1}
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.3\textwidth}
+		\includegraphics[width=\linewidth]{images/test_image_1.png}
+		\caption{Test Image 1 Original}
+	\end{subfigure}\hfill
+		\begin{subfigure}{0.3\textwidth}
+		\includegraphics[width=\linewidth]{images/binary_1.png}
+		\caption{Test Image 1 Binary}
+	\end{subfigure}\hfill
+  \begin{subfigure}{0.3\textwidth}
+		\includegraphics[width=\linewidth]{images/hist_1.png}
+		\caption{Test Image 1 Original Histogram}
+	\end{subfigure}\hfill
+	\caption{Otsu Processing Time: ~0.03 seconds, Optimal Threshold Value: 114}
+\end{figure}
+\subsection{Discussion: Test Image 1}
+Yes, the results are satisfactory.
+The histograms indicate that the threshold value of 114 retained the highest variance value.
+As most of the pixel data is on the right half of the histogram, it follows that the binary result will skew black.
+\newpage
+\subsection{Display: Test Image 2}
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.3\textwidth}
+		\includegraphics[width=\linewidth]{images/test_image_2-1.jpg}
+		\caption{Test Image 2 Original}
+	\end{subfigure}\hfill
+		\begin{subfigure}{0.3\textwidth}
+		\includegraphics[width=\linewidth]{images/binary_2.png}
+		\caption{Test Image 2 Binary}
+	\end{subfigure}\hfill
+  \begin{subfigure}{0.3\textwidth}
+		\includegraphics[width=\linewidth]{images/hist_2.png}
+		\caption{Test Image 2 Original Histogram}
+	\end{subfigure}\hfill
+	\caption{Otsu Processing Time: ~0.02 seconds, Optimal Threshold Value: 72}
+\end{figure}
+\subsection{Discussion: Test Image 2}
+The results were not completely satisfactory.
+Since the original image was heavily populated with black pixels, it skewed the binary more black.
+This resulted in a loss of detail around the bones of the hand.
+Ideally, the resulting binary would isolate the whiter bone structure of the hand and change the gray tissue to black.
+\newpage
+\subsection{Display: Test Image 3 RED}
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.3\textwidth}
+		\includegraphics[width=\linewidth]{images/3_RED.png}
+		\caption{Test Image 3 Original}
+	\end{subfigure}\hfill
+		\begin{subfigure}{0.3\textwidth}
+		\includegraphics[width=\linewidth]{images/binary_3_RED.png}
+		\caption{Test Image 3 RED Binary}
+	\end{subfigure}\hfill
+  \begin{subfigure}{0.3\textwidth}
+		\includegraphics[width=\linewidth]{images/hist_3_RED.png}
+		\caption{Test Image 3 Original RED Histogram}
+	\end{subfigure}\hfill
+	\caption{Otsu Processing Time: ~0.009 seconds, Optimal Threshold Value: 79}
+\end{figure}
+\subsection{Discussion: Test Image 3 RED}
+Considering the examination of the red channel in a primarily green and blue image, the results are not satisfactory for the red channel.
+The stones bordering the river have the best isolation apparent in the binary.
+However, there appears to be leakage of the water and surrounding trees that reduce the quality of isolation.
+\newpage
+\subsection{Display: Test Image 3 GREEN}
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.3\textwidth}
+		\includegraphics[width=\linewidth]{images/3_GREEN.png}
+		\caption{Test Image 3 Original}
+	\end{subfigure}\hfill
+		\begin{subfigure}{0.3\textwidth}
+		\includegraphics[width=\linewidth]{images/binary_3_GREEN.png}
+		\caption{Test Image 3 GREEN Binary}
+	\end{subfigure}\hfill
+  \begin{subfigure}{0.3\textwidth}
+		\includegraphics[width=\linewidth]{images/hist_3_GREEN.png}
+		\caption{Test Image 3 Original GREEN Histogram}
+	\end{subfigure}\hfill
+	\caption{Otsu Processing Time: ~0.008 seconds, Optimal Threshold Value: 88}
+\end{figure}
+\subsection{Discussion: Test Image 3 GREEN}
+The results are not satisfactory.
+The high luminance of the rock and water elements is skewing the histograms.
+The rocks appear to be close to white, meaning they encapsulate considerable data from each channel.
+However, the trees are clearly more isolated and have a higher luminance in the binary compared to the red and blue channels, as expected.
+Ideally, the trees would be isolated, with the water and rocks being turned black.
+\newpage
+\subsection{Display: Test Image 3 BLUE}
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.3\textwidth}
+		\includegraphics[width=\linewidth]{images/3_BLUE.png}
+		\caption{Test Image 3 Original}
+	\end{subfigure}\hfill
+		\begin{subfigure}{0.3\textwidth}
+		\includegraphics[width=\linewidth]{images/binary_3_BLUE.png}
+		\caption{Test Image 3 BLUE Binary}
+	\end{subfigure}\hfill
+  \begin{subfigure}{0.3\textwidth}
+		\includegraphics[width=\linewidth]{images/hist_3_BLUE.png}
+		\caption{Test Image 3 Original BLUE Histogram}
+	\end{subfigure}\hfill
+	\caption{Otsu Processing Time: ~0.008 seconds, Optimal Threshold Value: 84}
+\end{figure}
+\subsection{Discussion: Test Image 3 BLUE}
+The results are satisfactory.
+The river is clearly isolated with minimal leakage into the surrounding forest elements.
+In addition, the rocks present in the water are also excluded, which results in a more accurate reading of water isolation.
+\newpage
+\section{Conclusions}
+Overall, Otsu thresholding is a valuable algorithm that acts as a quick way to find a close to optimal thresh value.
+The resulting images, however, do not fully encapsulate target details, and a more fine-tuned thresh value may be more effective in complex images.
+Otsu thresholding performed best in non-complex images and accurately selected the optimal thresh value.
+\newpage
+\section{References}
+\begin{itemize}
+  \item Dr. Filiz Bunyak\\
+        \textit{Python for Image Processing and Vision}.
+  \item Dr. Filiz Bunyak\\
+        \textit{Otsu Thresholding}
+  \item OpenCV documentation\\
+        \textit{https://docs.opencv.org/4.x/}.
+  \item PyPlot documentation\\
+        \textit{https://matplotlib.org/stable/tutorials/pyplot.html}
+  \item Python documentation\\
+        \textit{https://docs.python.org/3/}
+  \item JupyterLab documentation\\
+        \textit{https://jupyterlab.readthedocs.io/en/latest/}
+  \item NumPy documentation\\
+        \texit{https://numpy.org/doc/}
+\end{itemize}
+\end{document}
